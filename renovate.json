@@ -1,0 +1,35 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "registryAliases": {
+    "${GHCR_REGISTRY:-ghcr.io}": "ghcr.io",
+    "${DOCKER_HUB_REGISTRY:-docker.io}": "docker.io",
+    "${DHI_REGISTRY:-dhi.io}": "dhi.io"
+  },
+  "packageRules": [
+    {
+      "matchManagers": ["pip_requirements"],
+      "matchFileNames": [
+        ".devcontainer/features/pytools/requirements.txt",
+        "docker-devpi/requirements.txt"
+      ],
+      "enabled": false
+    }
+  ],
+  "hostRules": [
+    {
+      "matchHost": "dhi.io",
+      "hostType": "docker",
+      "username": "{{ secrets.DOCKER_HUB_USERNAME }}",
+      "password": "{{ secrets.DOCKER_HUB_RO_TOKEN }}"
+    },
+    {
+      "matchHost": "docker.io",
+      "hostType": "docker",
+      "username": "{{ secrets.DOCKER_HUB_USERNAME }}",
+      "password": "{{ secrets.DOCKER_HUB_RO_TOKEN }}"
+    }
+  ]
+}

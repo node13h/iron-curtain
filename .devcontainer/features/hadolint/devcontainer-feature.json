@@ -1,23 +1,23 @@
 {
   "id": "hadolint",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "name": "hadolint",
   "description": "Installs the hadolint Dockerfile linter from GitHub releases.",
   "options": {
     "hadolintRepositoryUrl": {
       "type": "string",
       "default": "https://github.com/hadolint/hadolint",
-      "description": "URL of the hadolint repository to download GitHub release assets from (<url>/releases/download/v<version>/<asset>)"
+      "description": "URL of the hadolint repository to download GitHub release assets from (<url>/releases/download/<tag>/<asset>)"
     },
     "hadolintAmd64Version": {
       "type": "string",
-      "default": "2.15.1@sha256:c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507",
-      "description": "hadolint version to install on amd64 (without the leading v), optionally followed by @sha256:<SHA-256 of the amd64 binary>"
+      "default": "v2.15.1@sha256:c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507",
+      "description": "hadolint release tag to install on amd64 (e.g. v1.2.3), optionally followed by @sha256:<SHA-256 of the amd64 binary>"
     },
     "hadolintArm64Version": {
       "type": "string",
-      "default": "2.15.1@sha256:f6198ef8090f404dbb771abfee086eb8c48ac177f30da7fd3510aca35b344b5d",
-      "description": "hadolint version to install on arm64 (without the leading v), optionally followed by @sha256:<SHA-256 of the arm64 binary>"
+      "default": "v2.15.1@sha256:f6198ef8090f404dbb771abfee086eb8c48ac177f30da7fd3510aca35b344b5d",
+      "description": "hadolint release tag to install on arm64 (e.g. v1.2.3), optionally followed by @sha256:<SHA-256 of the arm64 binary>"
     }
   },
   "installsAfter": [

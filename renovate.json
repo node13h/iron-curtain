@@ -39,7 +39,7 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Per-architecture <tool>{Amd64,Arm64}Version (<version>[@sha256:<asset checksum>]) of GitHub release assets in devcontainer features; the repository comes from <tool>RepositoryUrl, which must precede them",
+      "description": "Per-architecture <tool>{Amd64,Arm64}Version (<release tag>[@sha256:<asset checksum>]) of GitHub release assets in devcontainer features; the repository comes from <tool>RepositoryUrl, which must precede them",
       "managerFilePatterns": [
         "/^\\.devcontainer/features/[^/]+/devcontainer-feature\\.json$/"
       ],
@@ -48,8 +48,7 @@
         "\"[A-Za-z0-9]+RepositoryUrl\":\\s*\\{[^}]*?\"default\":\\s*\"https://github\\.com/(?<depName>[^\"/]+/[^\"/]+?)/?\"[\\s\\S]*",
         "\"[A-Za-z0-9]+(?:Amd64|Arm64)Version\":\\s*\\{[^}]*?\"default\":\\s*\"(?<currentValue>[^\"@]+)(?:@sha256:(?<currentDigest>[a-f0-9]{64}))?\""
       ],
-      "datasourceTemplate": "github-release-attachments",
-      "extractVersionTemplate": "^v(?<version>.+)$"
+      "datasourceTemplate": "github-release-attachments"
     }
   ]
 }

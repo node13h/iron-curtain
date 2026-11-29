@@ -1,6 +1,6 @@
 {
   "id": "hadolint",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "name": "hadolint",
   "description": "Installs the hadolint Dockerfile linter from GitHub releases.",
   "options": {

@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 
-set -euxo pipefail
+set -euo pipefail
 
-install -D -m 0755 "$(dirname "$0")/install-gh-release.sh" /usr/local/libexec/install-gh-release
+# shellcheck disable=SC1007
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+
+install -D -m 0755 "${SCRIPT_DIR%/}/download-gh-release.sh" /usr/local/libexec/download-gh-release

@@ -11,7 +11,7 @@ COPY requirements.txt /tmp/requirements.txt
 RUN python -m venv /app/venv \
     && pip install --no-cache-dir --requirement /tmp/requirements.txt
 
-FROM dhi.io/python:3.15@sha256:d90203ad5dd6c0d9fe58efd6347795375b3f5f2430be2bf61573510452f718e5 AS runtime-stage
+FROM dhi.io/python:3.15@sha256:a8e92d93087555d33a5f1e57f80a3e05d8e24d25ba5a045e36174c4c68a19c25 AS runtime-stage
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1

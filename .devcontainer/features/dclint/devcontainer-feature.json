@@ -1,6 +1,6 @@
 {
   "id": "dclint",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "name": "dclint",
   "description": "Installs the dclint Docker Compose linter from GitHub releases.",
   "options": {

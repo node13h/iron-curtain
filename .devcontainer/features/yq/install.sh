@@ -20,5 +20,9 @@ case "$ARCH" in
         ;;
 esac
 
+TMPDIR=$(mktemp -d)
+trap 'rm -rf "$TMPDIR"' EXIT
+
 # Provided by the ./features/gh-release feature.
-/usr/local/libexec/install-gh-release "${YQREPOSITORYURL:?}" "$PIN" "yq_linux_${YQ_ARCH}" yq
+/usr/local/libexec/download-gh-release "${YQREPOSITORYURL:?}" "$PIN" "yq_linux_${YQ_ARCH}" "$TMPDIR/yq"
+install -m 0755 "$TMPDIR/yq" /usr/local/bin/yq

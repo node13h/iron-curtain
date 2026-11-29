@@ -20,5 +20,9 @@ case "$ARCH" in
         ;;
 esac
 
+TMPDIR=$(mktemp -d)
+trap 'rm -rf "$TMPDIR"' EXIT
+
 # Provided by the ./features/gh-release feature.
-/usr/local/libexec/install-gh-release "${DCLINTREPOSITORYURL:?}" "$PIN" "dclint-bullseye-${DCLINT_ARCH}" dclint
+/usr/local/libexec/download-gh-release "${DCLINTREPOSITORYURL:?}" "$PIN" "dclint-bullseye-${DCLINT_ARCH}" "$TMPDIR/dclint"
+install -m 0755 "$TMPDIR/dclint" /usr/local/bin/dclint

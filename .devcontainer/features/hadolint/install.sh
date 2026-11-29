@@ -20,5 +20,9 @@ case "$ARCH" in
         ;;
 esac
 
+TMPDIR=$(mktemp -d)
+trap 'rm -rf "$TMPDIR"' EXIT
+
 # Provided by the ./features/gh-release feature.
-/usr/local/libexec/install-gh-release "${HADOLINTREPOSITORYURL:?}" "$PIN" "hadolint-linux-${HADOLINT_ARCH}" hadolint
+/usr/local/libexec/download-gh-release "${HADOLINTREPOSITORYURL:?}" "$PIN" "hadolint-linux-${HADOLINT_ARCH}" "$TMPDIR/hadolint"
+install -m 0755 "$TMPDIR/hadolint" /usr/local/bin/hadolint

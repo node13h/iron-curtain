@@ -1,7 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    "group:allNonMajor"
   ],
   "registryAliases": {
     "${GHCR_REGISTRY:-ghcr.io}": "ghcr.io",
@@ -18,6 +19,9 @@
       "enabled": false
     }
   ],
+  "lockFileMaintenance": {
+    "enabled": true
+  },
   "hostRules": [
     {
       "matchHost": "dhi.io",

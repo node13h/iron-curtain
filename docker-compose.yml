@@ -167,7 +167,7 @@ services:
     security_opt:
       - no-new-privileges:true
   devpi-init:
-    image: "${DHI_REGISTRY:-dhi.io}/busybox:1@sha256:248d31f729ad573962a7a892f0725f45029eaf4a345e397d13f33823b5555ad6"
+    image: "${DHI_REGISTRY:-dhi.io}/busybox:1@sha256:88cf95aaa7740b9bdac996d81e500e4bb98a42764e5b2943f09a3fa4ac9b1dba"
     volumes:
       - devpi-data:/data
     command:

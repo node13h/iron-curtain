@@ -213,7 +213,7 @@ services:
     security_opt:
       - no-new-privileges:true
   verdaccio:
-    image: "${DOCKER_HUB_REGISTRY:-docker.io}/verdaccio/verdaccio:7.1@sha256:c826ec44b4f7bf6512b0362c5f6f199bbdc8c4348410ced7fdb7fc62f52f477e"
+    image: "${DOCKER_HUB_REGISTRY:-docker.io}/verdaccio/verdaccio:7.1@sha256:4addf64c2fd5f86e963444e8a482d7cd20cd2243e01470d548bdb23d0cd609de"
     volumes:
       - ./verdaccio/config.yaml:/verdaccio/conf/config.yaml:ro
       - verdaccio-storage:/verdaccio/storage

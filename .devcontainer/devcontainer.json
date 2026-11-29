@@ -49,6 +49,7 @@
       "upgradePackages": false
     },
     "./features/apt-tools": {},
+    "./features/gh-release": {},
     "./features/yq": {},
     "./features/hadolint": {},
     "./features/dclint": {},

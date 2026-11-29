@@ -3,17 +3,16 @@
 set -euxo pipefail
 
 # Feature option values are exposed as upper-cased environment variables.
-DCLINT_VERSION="${DCLINTVERSION:?}"
-
+# Versions have the form <version>[@sha256:<checksum>].
 ARCH=$(arch)
 case "$ARCH" in
     aarch64)
         DCLINT_ARCH=arm64
-        SHA256="${SHA256ARM64:?}"
+        PIN="${DCLINTARM64VERSION:?}"
         ;;
     x86_64)
         DCLINT_ARCH=amd64
-        SHA256="${SHA256AMD64:?}"
+        PIN="${DCLINTAMD64VERSION:?}"
         ;;
     *)
         printf 'Unsupported architecture %s\n' "$ARCH" >&2
@@ -21,7 +20,5 @@ case "$ARCH" in
         ;;
 esac
 
-curl -Lfs "https://github.com/zavoloklom/docker-compose-linter/releases/download/v${DCLINT_VERSION}/dclint-bullseye-${DCLINT_ARCH}" -o /tmp/dclint
-echo "${SHA256}  /tmp/dclint" | sha256sum --check --strict -
-install -m 0755 /tmp/dclint /usr/local/bin/dclint
-rm /tmp/dclint
+# Provided by the ./features/gh-release feature.
+/usr/local/libexec/install-gh-release "${DCLINTREPOSITORYURL:?}" "$PIN" "dclint-bullseye-${DCLINT_ARCH}" dclint

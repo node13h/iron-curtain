@@ -35,5 +35,21 @@
       "username": "{{ secrets.DOCKER_HUB_USERNAME }}",
       "password": "{{ secrets.DOCKER_HUB_RO_TOKEN }}"
     }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Per-architecture <tool>{Amd64,Arm64}Version (<version>[@sha256:<asset checksum>]) of GitHub release assets in devcontainer features; the repository comes from <tool>RepositoryUrl, which must precede them",
+      "managerFilePatterns": [
+        "/^\\.devcontainer/features/[^/]+/devcontainer-feature\\.json$/"
+      ],
+      "matchStringsStrategy": "recursive",
+      "matchStrings": [
+        "\"[A-Za-z0-9]+RepositoryUrl\":\\s*\\{[^}]*?\"default\":\\s*\"https://github\\.com/(?<depName>[^\"/]+/[^\"/]+?)/?\"[\\s\\S]*",
+        "\"[A-Za-z0-9]+(?:Amd64|Arm64)Version\":\\s*\\{[^}]*?\"default\":\\s*\"(?<currentValue>[^\"@]+)(?:@sha256:(?<currentDigest>[a-f0-9]{64}))?\""
+      ],
+      "datasourceTemplate": "github-release-attachments",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    }
   ]
 }

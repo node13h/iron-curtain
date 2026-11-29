@@ -1,26 +1,27 @@
 {
   "id": "dclint",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "name": "dclint",
-  "description": "Installs the dclint Dockerfile Compose linter from GitHub releases.",
+  "description": "Installs the dclint Docker Compose linter from GitHub releases.",
   "options": {
-    "dclintVersion": {
+    "dclintRepositoryUrl": {
       "type": "string",
-      "default": "3.1.0",
-      "description": "dclint version to install (without the leading v)"
+      "default": "https://github.com/zavoloklom/docker-compose-linter",
+      "description": "URL of the dclint repository to download GitHub release assets from (<url>/releases/download/v<version>/<asset>)"
     },
-    "sha256Amd64": {
+    "dclintAmd64Version": {
       "type": "string",
-      "default": "5834586af5d3a5d3721dbb781cd87b4193e498f53671562864ca15567d1d42ac",
-      "description": "SHA-256 of the dclint amd64 binary for the selected version (required on amd64)"
+      "default": "3.1.0@sha256:5834586af5d3a5d3721dbb781cd87b4193e498f53671562864ca15567d1d42ac",
+      "description": "dclint version to install on amd64 (without the leading v), optionally followed by @sha256:<SHA-256 of the amd64 binary>"
     },
-    "sha256Arm64": {
+    "dclintArm64Version": {
       "type": "string",
-      "default": "ea58b5392e8c47c849b93028455d6df1a711b361ef49a870defa6b77b178e8ff",
-      "description": "SHA-256 of the dclint arm64 binary for the selected version (required on arm64)"
+      "default": "3.1.0@sha256:ea58b5392e8c47c849b93028455d6df1a711b361ef49a870defa6b77b178e8ff",
+      "description": "dclint version to install on arm64 (without the leading v), optionally followed by @sha256:<SHA-256 of the arm64 binary>"
     }
   },
   "installsAfter": [
-    "./features/apt-tools"
+    "./features/apt-tools",
+    "./features/gh-release"
   ]
 }

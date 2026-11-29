@@ -1,0 +1,10 @@
+{
+  "id": "gh-release",
+  "version": "1.0.0",
+  "name": "GitHub release installer",
+  "description": "Installs /usr/local/libexec/install-gh-release, a helper used by other features to download, verify and install binaries from GitHub releases.",
+  "options": {},
+  "installsAfter": [
+    "./features/apt-tools"
+  ]
+}

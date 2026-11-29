@@ -3,17 +3,16 @@
 set -euxo pipefail
 
 # Feature option values are exposed as upper-cased environment variables.
-YQ_VERSION="${YQVERSION:?}"
-
+# Versions have the form <version>[@sha256:<checksum>].
 ARCH=$(arch)
 case "$ARCH" in
     aarch64)
         YQ_ARCH=arm64
-        SHA256="${SHA256ARM64:?}"
+        PIN="${YQARM64VERSION:?}"
         ;;
     x86_64)
         YQ_ARCH=amd64
-        SHA256="${SHA256AMD64:?}"
+        PIN="${YQAMD64VERSION:?}"
         ;;
     *)
         printf 'Unsupported architecture %s\n' "$ARCH" >&2
@@ -21,7 +20,5 @@ case "$ARCH" in
         ;;
 esac
 
-curl -Lfs "https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_linux_${YQ_ARCH}" -o /tmp/yq
-echo "${SHA256}  /tmp/yq" | sha256sum --check --strict -
-install -m 0755 /tmp/yq /usr/local/bin/yq
-rm /tmp/yq
+# Provided by the ./features/gh-release feature.
+/usr/local/libexec/install-gh-release "${YQREPOSITORYURL:?}" "$PIN" "yq_linux_${YQ_ARCH}" yq

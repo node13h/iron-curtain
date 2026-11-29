@@ -3,7 +3,7 @@
 set -euxo pipefail
 
 # Feature option values are exposed as upper-cased environment variables.
-# Versions have the form <version>[@sha256:<checksum>].
+# Versions have the form <tag>[@sha256:<checksum>].
 ARCH=$(arch)
 case "$ARCH" in
     aarch64)

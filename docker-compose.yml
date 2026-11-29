@@ -109,7 +109,7 @@ services:
     tmpfs:
       - /tmp
   agentgateway-init-users:
-    image: "${DHI_REGISTRY:-dhi.io}/httpd:2@sha256:f4d5b256132cbb8dee7432436683327008cc0d93fdc3d0c6cf776aee237c00ab"
+    image: "${DHI_REGISTRY:-dhi.io}/httpd:2@sha256:34f9908a39d7e5c9c12c4a9952cffa2ee729fa09755d20cabcabc85a451f08ab"
     depends_on:
       agentgateway-init:
         condition: service_healthy

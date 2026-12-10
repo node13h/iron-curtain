@@ -190,7 +190,7 @@ services:
     security_opt:
       - no-new-privileges:true
   egress-proxy:
-    image: "${DHI_REGISTRY:-dhi.io}/envoy:1@sha256:4bea3354be781ee5314d54004c035da60caf08593c41c17f265d3bc216fb969d"
+    image: "${DHI_REGISTRY:-dhi.io}/envoy:1@sha256:81b6921f5a58756a052d98b4af39adc88dc602eedfde94cc30961049a91dc783"
     volumes:
       - ./egress-proxy/envoy.yaml:/etc/envoy/envoy.yaml:ro
     networks:
